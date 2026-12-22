@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沪深300多因子选股研究 · 2021—2025</title>
+<style>
+:root{--ink:#163548;--teal:#06695f;--sub:#4c687a;--rule:#d7e3e7}
+*{box-sizing:border-box}body{margin:0;background:#f0f4f5;color:var(--ink);font:16px/1.78 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:20px auto;background:white;padding:38px 5%;border-top:6px solid var(--teal)}
+header>span,h2 span{color:var(--teal);font-weight:bold;font-size:14px;letter-spacing:.09em}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.35;margin:14px 0 12px}h2{font-size:24px;line-height:1.4;margin:12px 0 16px}h3{font-size:18px}h2 span{padding-right:16px}
+section{padding:19px 0;border-top:1px solid var(--rule)}p{margin:10px 0 16px}.note,footer{font-size:13px;color:var(--sub)}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:21px 0}a{color:var(--teal);font-size:14px;text-underline-offset:4px}
+.highlight{padding:16px 22px;background:#eef8f6;border-left:4px solid var(--teal)}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;text-align:right}th,td{padding:9px 11px;border-bottom:1px solid var(--rule)}
+th{background:var(--ink);color:#fff;font-weight:500}td:first-child,th:first-child{text-align:left}tbody tr:nth-child(even){background:#f4f8fa}
+img{width:100%;height:auto;display:block;margin:14px auto}li{margin:6px 0}ul{padding-left:20px}
+@media(max-width:650px){main{padding:20px 16px;margin:0}body{font-size:15px}h2{font-size:21px}.highlight{padding:10px 15px}}
+@media print{body,main{background:#fff;font-size:11px}main{margin:0;padding:0}nav{display:none}img,table,.scroll{break-inside:avoid}h2,h3{break-after:avoid}table,footer,.note{font-size:10px}th,td{padding:4px}*{print-color-adjust:exact}}
+</style></head>
+<body><main><header>
+<span>沪深300 　/　 多因子选股研究　  ·　  2021—2025</span>
+<h1>选股信号能否覆盖交易成本？</h1>
+<p>在动态沪深300股票池中，用同一组行情、组合约束和交易费用比较等权多因子、LightGBM 与 Stacking。每个策略从 1 亿元开始，使用按年滚动生成的样本外预测。</p>
+<p class="highlight"><strong>LightGBM 的分组价差主要来自低分端，加入缓冲区的收益改善主要来自交易成本下降。</strong> 固定持有 40 只，允许旧仓留到前 100 名后，年化净收益从 −0.86% 升至 3.12%。其中，费用拖累下降贡献 3.08 个百分点，零费用年化改善贡献 0.90 个百分点。2024 年底组合仍累计亏损 14.70%。</p>
+<nav><a href="#summary">统一规则</a><a href="#score">十分组与 IC</a><a href="#trades">换手与成本</a><a href="#years">年度与起点</a><a href="#sensitivity">参数平原</a><a href="#limits">样本与限制</a></nav></header>
+<section id="summary"><h2><span>01</span>统一交易规则下的表现</h2>
+<p>目标持仓 40 只，优先保留在可选名单前 100 名的旧仓，再按得分由高到低补足。每 5 个交易日调仓，目标等权。主起点为 2021 年 1 月 4 日的信号。</p>
+@HEAD@
+<p class="note">¹ 本文带上标的收益差与拖累均以百分点表示。超额为策略与沪深300价格指数的年化收益之差。图中为月末净值，最大回撤用每日净值计算。</p>
+@NAV@
+</section>
+<section id="score"><h2><span>02</span>正 IC 如何传导至多头组合？</h2>
+<p>各调仓日按分数从低到高分成十组，Q1 最低，Q10 最高。用 242 个彼此不重叠的五日持有期，比较下期等权收益。下表中收益和贡献单位均为基点，1 个基点等于 0.01 个百分点。</p>
+@GROUPS@
+<p>高分端贡献等于 Q10 减可评分股票等权收益。低分端贡献等于可评分股票等权收益减 Q1。LightGBM 的平均价差约 48.4 个基点，其中约 33.3 个来自低分端。等权多因子的高分端表现弱，排序相关为正并不保证最高分组有收益。</p>
+<p class="note">多空为理论价差，每期两端名义敞口分别为 +1 和 −1，未扣成本、融券费用或检验券源。先分组，再将缺少买入或卖出报价的槽位收益记零。另提供仅对可用报价求平均的核对值。价差均值的 Newey–West t 值采用 5 阶滞后。</p>
+@SIGNAL@
+<h3>不同预测期限的日均 Rank IC</h3>
+@DECAY@
+<p>保持同一批预测，用下一交易日开盘起算的不同长度累计收益评估。各期限样本数不同，较长窗口包含前几日收益。</p>
+<h3>固定原始信号，观察后续四段五日收益</h3>
+@BLOCK@
+<p>取四个窗口均有报价的相同股票和信号日。LightGBM 和 Stacking 的预测力随时间减弱，等权模型在远期增强。累计窗口和分段窗口回答的问题不同。</p>
+</section>
+<section id="trades"><h2><span>03</span>交易成本解释了多少收益变化？</h2>
+<p>分别持有 30 只和 40 只股票，在每个持仓规模内比较直接入选与缓冲保留。零费用情景关闭佣金、印花税、过户费和滑点后重新撮合，资金和后续成交数量会随之改变。</p>
+@MAIN@
+<p class="note">单期单边换手按每日买卖成交额之和除以两倍前日总资产，逐日求和后除以 242。计入首次建仓和期末清仓。年均换手为五年累计单边换手除以 5。</p>
+@COST@
+<h3>相同持仓规模下，加入缓冲区的变化</h3>
+@PAIRS@
+<p>净年化变化等于零费用年化变化加上成本拖累减少量。六组固定规模配对、各五个起点中，29 次加入缓冲区后的累计收益更高。无论收益符号如何，三种模型的主起点换手都下降。</p>
+<p>以 40 只、保留至前 100 名的 LightGBM 为例，零费用年化收益 6.87%，较基准高 9.41 个百分点。扣除约 3.75 个百分点的费用拖累后，年化超额为 5.67 个百分点。各项在未四舍五入前相加。</p>
+</section>
+<section id="years"><h2><span>04</span>盈利有多依赖 2025 年和调仓起点？</h2>
+@YEARS@
+<p>仅在 2022 和 2025 年，采用这套规则的 LightGBM 跑赢沪深300价格指数。2025 年组合上涨 36.70%，将此前四年累计亏损转为五年盈利。</p>
+@PHASES@
+<p>将首次信号依次推迟 0 至 4 个交易日，统一在 2025 年 12 月 31 日开盘尝试平仓。起始空仓期和可能缩短的末期计入净值。五条路径大量重叠，不能视为五次独立检验。</p></section>
+<section id="sensitivity"><h2><span>05</span>参数选择与历史偏差</h2>
+<p>早期对 LightGBM 的 100 组交易参数做了网格分析。只比较 18 个有完整相邻值的中心，按各自 27 个组合的年化收益下四分位数排序。图中蓝框所示中心周围有 25 组盈利且年均换手低于原规则。</p>
+@GRID@
+<p>这些交易参数在同一历史区间内筛选，模型分数按时间样本外生成。规则本身仍需要新的独立时间段验证。这一选择可能对 LightGBM 有利。</p></section>
+<section id="limits"><h2><span>06</span>样本、核对与限制</h2>
+<ul><li>1,212 个交易日。158 个个股与相对因子用于等权信号，9 个市场特征加入树模型。Stacking 用五个基模型的时间顺序折外预测估计非负回归系数和自由截距。</li>
+<li>主起点下 12 个有费组合共 @FILLS@ 笔成交，其中 @MATCHED@ 笔与原始开盘价相差不超过 0.0051 元。撮合保留整手、停牌和涨跌停约束，受限股票可能使实际持仓只数高于目标。</li>
+<li>沿用原实验费率。模拟账户包含现金分红，价格指数没有股息。使用开盘价确定数量并撮合，未设置集合竞价容量上限。结果没有扣除行业和风格风险的影响。</li></ul>
+</section><footer>逐年滚动预测 · Wind 行情与成分股 · RQAlpha 6.5.1 · 本报告展示历史模拟结果</footer>
+</main></body></html>

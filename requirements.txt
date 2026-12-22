@@ -1,0 +1,7 @@
+-r requirements-analysis.txt
+scikit-learn==1.7.2
+joblib==1.5.2
+lightgbm==4.7.0
+xgboost==3.4.1
+catboost==1.2.8
+threadpoolctl==3.5.0
