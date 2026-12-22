@@ -1,4 +1,4 @@
-"""Daily indicators adapted from code/src/featurework.py in the source competition project.
+"""Daily price-volume and market indicators.
 
 Window-local slopes and adjusted VWAP are computed in prepare.factors.
 The feature schema pins the original order independently of dictionary insertion order.

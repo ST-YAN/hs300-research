@@ -37,8 +37,7 @@ def slope(x, w):
 def factors(g):
     import indicators as fw
 
-    # The competition code uses absolute time index in its rolling slope.
-    # Center within each window. Put price and VWAP on the same adjustment basis.
+    # Center the time index within each window. Put price and VWAP on the same adjustment basis.
     c = g["收盘"]
     f = fw.compute_builtin_factors(g)
     logc = np.log(c)
